@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="count">0</div>
+    <button id="next" onclick="next()">Next</button>
+    <button id="prev" onclick="prev()">Prev</button>
+    <script>
+        var c=0;
+        window.localStorage.setItem("c",JSON.stringify(c));
+        function next(){
+            c++;
+            window.localStorage.setItem("c",JSON.stringify(c));
+            document.getElementById("count").innerText=c;
+            window.localStorage.getItem("c",JSON.stringify(c));
+        }
+        function prev(){
+            c--;
+            window.localStorage.setItem("c",JSON.stringify(c));
+            document.getElementById("count").innerText=c;
+            window.localStorage.getItem("c",JSON.stringify(c));
+        }
+    </script>
+</body>
+</html>

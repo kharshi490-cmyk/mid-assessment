@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="txt">
+    <Button onclick="Todo()">TodoList</Button>
+    <ul id="list"></ul>
+    <script>
+        var todos=[];
+        function Todo(){
+            // let element=document.getElementById("txt").value;
+            todos.push(document.getElementById("txt").value);
+            window.localStorage.setItem("todos",JSON.stringify(todos));
+            genui();      
+        }
+        function genui(){
+            let nli=document.createElement("li");
+                let ele=document.createElement("p");
+                ele.innerText=document.getElementById("txt").value;
+                nli.appendChild(ele);
+
+                let del=document.createElement("button");
+                del.innerText="delete";
+                del.addEventListener("click",()=>{
+                    nli.remove();
+                    todos.pop(ele);
+                    window.localStorage.setItem("todos",JSON.stringify(todos));
+                });
+                nli.appendChild(del);
+                document.getElementById("list").appendChild(nli);
+        }
+    </script>
+</body>
+</html>
